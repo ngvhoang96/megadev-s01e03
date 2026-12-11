@@ -1,0 +1,63 @@
+---
+layout: runbook
+title: '#4471 · two date-entry problems'
+owner: support desk
+status: known
+reviewed: 2026-10-28
+signature: ngvhoang96
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+
+  const signature = 'ngvhoang96';
+</script>
+
+By 4 October, the export held **412 unique reports** merged into #4471. They describe two different
+date-entry problems, not one parser bug. The export contains 427 rows because 15 report IDs repeat
+across overlapping pages; each report is counted once.
+
+The report export ends on 4 October 2026. These counts describe that snapshot, not changes the
+desk may have made since.
+
+<Callout>
+The desk marked #4471 known. Its tenant and form data separate the reports into a shared-parser
+problem and a booking-v3 date-hint problem.
+</Callout>
+
+## What the export shows
+
+<CauseTable ticket={4471} />
+
+The table's “no ticket of its own” note describes the source desk's assignment in the export. This
+Challenge tracks the second cause separately in the public repo.
+
+## Tickets filed for the two causes
+
+| Problem | Unique reports | Tracking issue |
+| --- | ---: | --- |
+| Shared parser reads dates month-first for day-first tenant locales | 379 | [Issue #1](https://github.com/ngvhoang96/megadev-s01e03/issues/1) |
+| booking-v3 shows an MM/DD/YYYY hint to day-first tenants | 33 | [Issue #2](https://github.com/ngvhoang96/megadev-s01e03/issues/2) |
+
+The parser group spans 11 tenants. The hint group contains only form reports from booking-v3 and
+spans three tenants. For example, R-41241 is from Alder Physio, whose tenant locale is de-DE: the
+report says a booking for 6 August appeared as 8 June. Its browser locale is en-US, so browser
+locale alone would put it in the wrong group.
+
+The intake tag is a guess, not the cause: the hint group contains reports tagged both `hint` and
+`parser`. Classification uses the tenant's locale plus the form and channel.
+
+## Since April
+
+<QueueTimeline ticket={4471} />
+
+## Lessons
+
+- A merged ticket can hide separate causes; classify by tenant, locale, form, and channel.
+- Count unique report IDs, not export rows, when pages overlap.
+- A one-day-move symptom does not make a third cause; keep each report with its underlying cause.
+
+<RenderStamp {signature} />
