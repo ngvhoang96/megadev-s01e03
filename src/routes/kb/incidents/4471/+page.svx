@@ -4,7 +4,7 @@ title: '#4471 · two date-entry problems'
 owner: support desk
 status: known
 reviewed: 2026-10-28
-signature: ngvhoang96
+signature: "v1.eyJzdWIiOiIyNjE3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY5Njg0NzAsImV4cCI6MTc5NzA1NDg3MH0.-QxiggqT1hQu4zy-y4xSq4GI45TgNV8szR8TGbxQFWk"
 ---
 
 <script>
@@ -13,7 +13,7 @@ signature: ngvhoang96
   import Callout from '#lib/kb/Callout.svelte';
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
 
-  const signature = 'ngvhoang96';
+  const signature = 'v1.eyJzdWIiOiIyNjE3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY5Njg0NzAsImV4cCI6MTc5NzA1NDg3MH0.-QxiggqT1hQu4zy-y4xSq4GI45TgNV8szR8TGbxQFWk';
 </script>
 
 By 4 October, the export held **412 unique reports** merged into #4471. They describe two different
