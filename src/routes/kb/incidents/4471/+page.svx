@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · two date-entry problems'
 owner: support desk
-status: known
+status: closed
 reviewed: 2026-10-28
 signature: "v1.eyJzdWIiOiIyNjE3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY5Njg0NzAsImV4cCI6MTc5NzA1NDg3MH0.-QxiggqT1hQu4zy-y4xSq4GI45TgNV8szR8TGbxQFWk"
 ---
@@ -20,12 +20,12 @@ By 4 October, the export held **412 unique reports** merged into #4471. They des
 date-entry problems, not one parser bug. The export contains 427 rows because 15 report IDs repeat
 across overlapping pages; each report is counted once.
 
-The report export ends on 4 October 2026. These counts describe that snapshot, not changes the
-desk may have made since.
+The report export ends on 4 October 2026. These counts describe that snapshot. The desk's
+engineering update closed #4471 on 5 October and recorded a separate outcome for each cause.
 
 <Callout>
-The desk marked #4471 known. Its tenant and form data separate the reports into a shared-parser
-problem and a booking-v3 date-hint problem.
+The desk closed #4471 on 5 October. It fixed the shared parser and will not fix the booking-v3 hint
+because that form was retired.
 </Callout>
 
 ## What the export shows
@@ -35,12 +35,12 @@ problem and a booking-v3 date-hint problem.
 The table's “no ticket of its own” note describes the source desk's assignment in the export. This
 Challenge tracks the second cause separately in the public repo.
 
-## Tickets filed for the two causes
+## Desk outcomes and tracking issues
 
-| Problem | Unique reports | Tracking issue |
-| --- | ---: | --- |
-| Shared parser reads dates month-first for day-first tenant locales | 379 | [Issue #1](https://github.com/ngvhoang96/megadev-s01e03/issues/1) |
-| booking-v3 shows an MM/DD/YYYY hint to day-first tenants | 33 | [Issue #2](https://github.com/ngvhoang96/megadev-s01e03/issues/2) |
+| Problem | Unique reports | Desk outcome | Tracking issue |
+| --- | ---: | --- | --- |
+| Shared parser reads dates month-first for day-first tenant locales | 379 | Fixed: `fix(dates): parse dd/mm for eu locales` | [Issue #1](https://github.com/ngvhoang96/megadev-s01e03/issues/1) |
+| booking-v3 shows an MM/DD/YYYY hint to day-first tenants | 33 | Won't fix: booking-v3 form retired | [Issue #2](https://github.com/ngvhoang96/megadev-s01e03/issues/2) |
 
 The parser group spans 11 tenants. The hint group contains only form reports from booking-v3 and
 spans three tenants. For example, R-41241 is from Alder Physio, whose tenant locale is de-DE: the
